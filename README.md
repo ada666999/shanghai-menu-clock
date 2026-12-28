@@ -1,19 +1,18 @@
 # Shanghai Menu Clock · 上海时间
 
 在 macOS 菜单栏显示上海日期和时间，保持系统时区不变。
-私人项目，保留所有权利，不采用开源许可证。
+菜单栏显示示例为 `11月4日 周三 14:10`。支持多显示器，采用 [MIT 许可证](LICENSE)。
 
 ## 安装和开关
 
-1. 从此私有仓库的 Releases 下载 `Shanghai-Menu-Clock-v1.0.0-macOS-arm64.zip`。
+1. 从 [GitHub Releases](https://github.com/ada666999/shanghai-menu-clock/releases/latest) 下载 [Apple Silicon 安装包](https://github.com/ada666999/shanghai-menu-clock/releases/download/v1.0.1/Shanghai-Menu-Clock-v1.0.1-macOS-arm64.zip)（macOS 13 及以上）。
 2. 解压，将 `上海时间.app` 放进“应用程序”。更新前先正常关闭旧版本。
 3. 从启动台搜索“上海时间”并打开。
 4. 点击右上角的上海时间，选择“关闭上海时间，恢复原时钟”即可退出；控制窗口中也有同名按钮。
 
 关闭控制窗口本身不会关闭菜单栏时钟。运行中可从时钟菜单再次打开控制窗口。
 
-显示示例：`11月4日 周三 14:10`，24 小时制，无城市前缀。
-程序固定使用 `Asia/Shanghai`（UTC+8），不修改 macOS 系统时区。
+时钟固定使用 `Asia/Shanghai`（UTC+8），以 24 小时制显示。
 
 ## 双屏与系统时钟
 
@@ -27,14 +26,14 @@
 ## 环境与限制
 
 - 安装包架构：Apple Silicon / arm64。
-- 最低部署目标：macOS 13；实际验证环境：macOS 15.7.7、Apple M1 Max。
+- 最低部署目标为 macOS 13。v1.0.0 实测环境为 macOS 15.7.7、Apple M1 Max。
 - 本机 ad-hoc 签名，未使用 Apple Developer ID 签名或公证；从 GitHub 下载后可能受到 Gatekeeper 检查。仅对自己构建并验证的安装包使用系统“隐私与安全性”里的打开选项。
 - 无网络访问、遥测、自动更新、开机自启或后台守护程序。
-- 私有仓库的源码和 Release 安装包都需要有仓库访问权限的 GitHub 账号才能访问。
+- 可将同一版本的 ZIP 和 `SHA256SUMS.txt` 下载到同一目录，在该目录运行 `shasum -a 256 -c SHA256SUMS.txt` 校验文件。
 
 ## 从源码构建
 
-需要 macOS、Xcode Command Line Tools（clang、SDK）和 Python 3，无第三方依赖。
+需要 Apple Silicon Mac、Xcode Command Line Tools（clang、SDK）和 Python 3，无第三方依赖。
 
 ```sh
 ./build.sh
@@ -67,6 +66,6 @@
 
 先正常关闭上海时间，再将“应用程序”中的应用移入废纸篓。
 
-## 权利
+## 许可证
 
-Copyright (c) 2026 ada666999. All rights reserved. 详见 `LICENSE`。
+自 v1.0.1 起采用 [MIT 许可证](LICENSE)。Copyright (c) 2026 ada666999.
